@@ -7,13 +7,30 @@
 
 import UIKit
 
-class MainTabBarController: UIViewController {
+class MainTabBarController: UITabBarController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .red
+        setColors()
+        viewControllers = [
+            makeTab(MatchesViewController(), title: "Matches", icon: "calendar"),
+            makeTab(TeamsViewController(), title: "Teams", icon: "shield"),
+            makeTab(CompareViewController(), title: "Compare", icon: "arrow.left.arrow.right")
+        ]
+    }
+}
+
+private extension MainTabBarController {
+    func setColors() {
+        tabBar.tintColor = Colors.blue
+        tabBar.unselectedItemTintColor = Colors.darkGray
     }
 
-
+    func makeTab(_ root: UIViewController, title: String, icon: String) -> UINavigationController {
+        root.title = title
+        let navigation = UINavigationController(rootViewController: root)
+        navigation.tabBarItem = UITabBarItem(title: title, image: UIImage(systemName: icon), selectedImage: nil)
+        return navigation
+    }
 }
 
